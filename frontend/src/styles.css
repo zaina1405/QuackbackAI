@@ -319,7 +319,7 @@ html { scroll-behavior: smooth; }
 .presentation-line { animation: rise .5s ease-out both; }
 /* Presentation mode: bigger type, fewer distractions. */
 html[data-present="true"] { font-size: 118%; }
-html[data-present="true"] :is(.voice-bar ul, .shell-extra, [data-cookie-banner]) { display: none; }
+html[data-present="true"] :is(.voice-bar ul, .shell-extra) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .understanding-draw .draw-step, .understanding-draw .draw-line, .understanding-draw .draw-box { animation: none; opacity: 1; stroke-dashoffset: 0; }
   .presentation-line, .voice-waves path { animation: none; }

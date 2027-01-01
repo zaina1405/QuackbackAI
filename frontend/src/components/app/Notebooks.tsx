@@ -8,7 +8,6 @@ import { deleteSession, type Session } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { useWebMCP } from "use-webmcp-tool";
 import { useSessionTools } from "@/hooks/use-session-tools";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { requireToolUser } from "@/lib/agent-controls";
 import { getUser } from "@/lib/auth";
 
@@ -62,13 +61,13 @@ export function NotebookSection({ sessions }: { sessions: Session[] }) {
     description: "List the notebooks shown on the dashboard; use their IDs to open one. The none ID means Unsorted.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, untrustedContentHint: true },
-    execute: () => runWebMCPTool("list_notebooks", () => { requireToolUser(getUser()); return store.notebooks.map((n) => `${n.id}: ${n.name}`).concat("none: Unsorted").join("\n"); }),
+    execute: async () => { requireToolUser(getUser()); return store.notebooks.map((n) => `${n.id}: ${n.name}`).concat("none: Unsorted").join("\n"); },
   });
   useWebMCP({
     name: "open_notebook",
     description: "Open a notebook shown on the dashboard to reveal its sessions. Use none for Unsorted.",
     inputSchema: { type: "object", properties: { notebook_id: { type: "string", description: "ID from list_notebooks, or none for Unsorted." } }, required: ["notebook_id"], additionalProperties: false },
-    execute: ({ notebook_id }: { notebook_id: string }) => runWebMCPTool("open_notebook", () => { if (typeof notebook_id !== "string") throw new Error("Notebook ID is required."); selectNotebook(notebook_id); return "Notebook opened."; }),
+    execute: async ({ notebook_id }: { notebook_id: string }) => { if (typeof notebook_id !== "string") throw new Error("Notebook ID is required."); selectNotebook(notebook_id); return "Notebook opened."; },
   });
 
   return (

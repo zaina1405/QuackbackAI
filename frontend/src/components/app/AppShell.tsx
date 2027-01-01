@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { useSettings } from "@/lib/settings";
 import { useWebMCP } from "use-webmcp-tool";
 import { agentDestination } from "@/lib/agent-controls";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { useSessionTools } from "@/hooks/use-session-tools";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -32,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     name: "navigate_page",
     description: "Navigate QuackBack to home, dashboard, closet, friends, settings, privacy, or cookies. Protected pages still require sign-in or demo access.",
     inputSchema: { type: "object", properties: { page: { type: "string", enum: ["home", "dashboard", "closet", "friends", "settings", "privacy", "cookies"], description: "Destination page." } }, required: ["page"], additionalProperties: false },
-    execute: ({ page }: { page: string }) => runWebMCPTool("navigate_page", async () => { await navigate({ to: agentDestination(page) }); return "Navigation completed."; }),
+    execute: async ({ page }: { page: string }) => { await navigate({ to: agentDestination(page) }); return "Navigation completed."; },
   });
   const path = useRouterState({ select: (s) => s.location.pathname });
   const theme = useLook().theme;

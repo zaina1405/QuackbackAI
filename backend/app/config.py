@@ -43,7 +43,7 @@ LIVE_MAX_SECONDS = int(os.getenv("LIVE_MAX_SECONDS", "600"))
 # Across everyone, counted in memory, so a restart resets it.
 LIVE_MAX_CALLS_PER_DAY = int(os.getenv("LIVE_MAX_CALLS_PER_DAY", "10"))
 
-# Comma-separated list of origins allowed to call the API (the Lovable preview URL, localhost, ...).
+# Comma-separated list of origins allowed to call the API (the web app's URL, localhost, ...).
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
 
 # After this many teaching turns the student says it feels ready for a quiz.

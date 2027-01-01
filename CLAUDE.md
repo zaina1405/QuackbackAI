@@ -13,7 +13,7 @@ Pitch: *"Learning by teaching works, but you need someone to teach. We built the
 - `backend/`: Python API (sessions, teaching turns, scoring). The persona is "Sam", who switches to quiz mode after 4 turns. Tests live in `backend/tests/`.
 - **Mock mode** when there's no API key, so you can build without one.
 - `docs/API.md` is the API contract. **The frontend must follow it; don't change it without telling the team.**
-- `frontend/`: the Lovable web app. Backend calls live in `frontend/src/lib/api.ts`.
+- `frontend/`: the web app (React, TanStack Start). Backend calls live in `frontend/src/lib/api.ts`.
 
 ## Scope
 
