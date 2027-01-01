@@ -17,7 +17,6 @@ import { Transcript } from "@/components/app/Transcript";
 import { useWebMCP } from "use-webmcp-tool";
 import { reportContext, requireToolUser } from "@/lib/agent-controls";
 import { getUser } from "@/lib/auth";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { useGapLesson } from "@/hooks/use-gap-lesson";
 import { useTeachAgain } from "@/hooks/use-teach-again";
 import { improvement, recordAttempt } from "@/lib/attempts";
@@ -77,12 +76,12 @@ function Report() {
     description: "Read the score, summary, strengths, and review gaps in the currently open session report. Example reports are fictional, not AI grading.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, untrustedContentHint: true },
-    execute: () => runWebMCPTool("read_session_report", () => {
+    execute: async () => {
       requireToolUser(getUser());
       if (q.error) throw new Error("This report could not be loaded.");
       if (!q.data) return "Report is still loading.";
       return `${example ? "Fictional example report; not AI grading.\n" : ""}${reportContext(q.data)}`;
-    }),
+    },
   });
 
   return (

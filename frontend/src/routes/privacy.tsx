@@ -35,6 +35,7 @@ const sections: { h: string; p: string[] }[] = [
   ] },
   { h: "Voice", p: [
     "When you tap the mic, QuackBack uses your browser's built-in speech recognition. Depending on your browser, your voice may be sent to your browser maker (for example Google in Chrome) to turn it into text. Sam's spoken replies use your device's built-in voices.",
+    "On a live call with Sam, your voice, and the whiteboard if you choose to show it, are sent to OpenAI so Sam can listen and answer in real time.",
   ] },
   { h: "Our study service", p: [
     "When QuackBack is connected to its study service, your topics, notes, uploaded files and what you teach are sent there so Sam can reply, ask questions and grade the session. That service may use an AI provider to generate Sam's replies.",
@@ -42,21 +43,14 @@ const sections: { h: string; p: string[] }[] = [
   { h: "Live board links", p: [
     "When you copy a whiteboard link, what you draw is relayed through a public message service so another device can watch it. Anyone who has the link can see that board. Close the link when you're done.",
   ] },
-  { h: "Visitor analytics", p: [
-    "We use Lovable's built-in analytics to understand how the site is used. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify you. Lovable collects this data for us. Lovable's privacy policy (lovable.dev/privacy) explains how it handles it.",
-    "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
-    "Where we ask first, we record clicks and other actions only after you accept. Elsewhere, we record them until you say no. If your browser sends a Global Privacy Control signal, we never record them. Your choice is saved in your browser for 6 months after you reject and 12 months after you accept.",
-    "We count basic visit statistics for every visitor, whatever you choose on our cookie banner: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
-  ] },
-  { h: "Cookies", p: [
-    "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
-    "The cookie choices we ask about are explained in the cookie policy, and you can change them there or from the Cookie settings link in the footer.",
+  { h: "Analytics and cookies", p: [
+    "QuackBack runs no analytics and no ads, and sets no cookies of its own.",
   ] },
   { h: "Fonts", p: [
     "Our fonts load from Google Fonts, so your browser contacts Google's servers when you open the site, which shares your IP address and browser details with Google.",
   ] },
   { h: "Your choices", p: [
-    "You can use the demo without an account, type instead of using the mic, change your cookie choice at any time, and delete what's stored in your browser by signing out and clearing site data.",
+    "You can use the demo without an account, type instead of using the mic, and delete what's stored in your browser by signing out and clearing site data.",
   ] },
   { h: "Changes", p: ["If this policy changes, we'll update this page and the date above."] },
 ];
@@ -66,7 +60,7 @@ function Privacy() {
     <LegalPage
       label="Legal"
       title="Privacy policy"
-      updated="Last updated November 28, 2026"
+      updated="Last updated December 31, 2026"
       sections={sections}
       actions={
         <>

@@ -18,7 +18,7 @@ You pick a topic and start talking. **Sam**, an AI playing a curious but confuse
 ## How it fits together
 
 ```
- Web app (Lovable): mic (Web Speech API) + text box, Sam speaks via speechSynthesis
+ Web app: mic (Web Speech API) + text box, Sam speaks via speechSynthesis
    │ fetch()
    ▼
  backend/app (FastAPI) ───► OpenAI API
@@ -40,7 +40,7 @@ backend/
     config.py     env settings
   tests/          pytest suite (mock mode, no key needed)
   requirements.txt
-frontend/         Lovable web app (TanStack Start + Vite). Backend calls live in src/lib/api.ts
+frontend/         web app (TanStack Start + Vite). Backend calls live in src/lib/api.ts
 brand/            Quackback logo files
 docs/API.md       API contract for the frontend
 docs/DEPLOY.md    putting it online, step by step
@@ -51,7 +51,7 @@ CLAUDE.md         team context that Claude Code reads automatically
 
 ## Put it online (no coding)
 
-Follow [docs/DEPLOY.md](docs/DEPLOY.md): an OpenAI key, one click on Render, and one message to Lovable.
+Follow [docs/DEPLOY.md](docs/DEPLOY.md): an OpenAI key, one click on Render, and one setting in Vercel.
 
 ## Run the backend
 
@@ -73,7 +73,7 @@ pip install -r requirements-dev.txt
 python -m pytest        # no API key or network needed
 ```
 
-To expose the backend to a Lovable preview, use a tunnel (for example `ngrok http 8000`) or deploy it (Render, Railway, Fly), then set `CORS_ORIGINS`.
+To expose the backend to a deployed web app, use a tunnel (for example `ngrok http 8000`) or deploy it (Render, Railway, Fly), then set `CORS_ORIGINS`.
 
 ## API at a glance
 
@@ -93,7 +93,7 @@ Full shapes and examples: [docs/API.md](docs/API.md).
 
 | Role | Owns |
 | --- | --- |
-| **Frontend** | Lovable / OpenDesign: topic picker, live transcript, score report page, browser voice |
+| **Frontend** | Topic picker, live transcript, score report page, browser voice |
 | **Tutor backend A** | `prompts.py` and `tutor.py`: Sam's persona, quiz mode, keeping replies short for voice |
 | **Tutor backend B** | Scoring rubric and the report shape |
 | **Data / auth** | Persisting sessions (Supabase), user accounts, session history and progress over time |

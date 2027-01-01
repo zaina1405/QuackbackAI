@@ -1,13 +1,13 @@
 # Put the backend online and connect the frontend
 
-No coding needed. Takes about 15 minutes. You'll end up with a web address for the backend, like `https://quackback-backend.onrender.com`, and the Lovable app will talk to it.
+No coding needed. Takes about 15 minutes. You'll end up with a web address for the backend, like `https://quackback-backend.onrender.com`, and the web app will talk to it.
 
 ## 1. Get an OpenAI API key (5 min)
 
 1. Go to https://platform.openai.com and log in.
 2. Make sure your account has credits under **Billing**.
 3. Open https://platform.openai.com/api-keys, click **Create new secret key**, name it `quackback`, and copy it. It starts with `sk-`.
-4. Keep it somewhere private. Don't paste it in the repo, in Lovable, or in a group chat.
+4. Keep it somewhere private. Don't paste it in the repo or in a group chat.
 
 You can skip this step for now. The backend then runs in demo mode with sample replies.
 
@@ -21,13 +21,11 @@ You can skip this step for now. The backend then runs in demo mode with sample r
 6. Click the service and copy its web address at the top, for example `https://quackback-backend.onrender.com`.
 7. Check it works: open that address with `/health` on the end. You should see `{"ok":true,...}`. If it says `"mock_llm":true`, the key wasn't picked up (see the "Changing the key later" section below).
 
-## 3. Point the Lovable app at it (2 min)
+## 3. Point the web app at it (2 min)
 
-Open your project in Lovable and send this message in the chat, with your real address:
+In Vercel, open the project, go to **Settings**, then **Environment Variables**, and add `VITE_API_URL` with your real address, for example `https://quackback-backend.onrender.com`. Then redeploy, because the address is built into the site.
 
-> In src/lib/api.ts, use https://quackback-backend.onrender.com as the backend URL when VITE_API_URL isn't set. Don't change anything else.
-
-Then open the preview, start a session, and check that the "Demo mode: sample replies" note is gone.
+Open the site, start a session, and check that the "Demo mode" badge is gone.
 
 ## 4. Voice
 

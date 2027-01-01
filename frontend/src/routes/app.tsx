@@ -24,7 +24,6 @@ import { isExampleSession } from "@/lib/demo-sessions";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useWebMCP } from "use-webmcp-tool";
 import { useSessionTools } from "@/hooks/use-session-tools";
-import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/app")({
   head: () => ({
@@ -65,7 +64,7 @@ function Dashboard() {
     name: "select_library_view",
     description: "Show the dashboard's Explore examples, Notebooks, or Progress tab.",
     inputSchema: { type: "object", properties: { view: { type: "string", enum: ["examples", "notebooks", "progress"], description: "Library tab to display." } }, required: ["view"], additionalProperties: false },
-    execute: ({ view }: { view: string }) => runWebMCPTool("select_library_view", () => { selectLibrary(view); return "Library view selected."; }),
+    execute: async ({ view }: { view: string }) => { selectLibrary(view); return "Library view selected."; },
   });
   const fileInput = useRef<HTMLInputElement>(null);
   const addFiles = (list: FileList) => setFiles((x) => [...x, ...Array.from(list)].slice(0, 10));
